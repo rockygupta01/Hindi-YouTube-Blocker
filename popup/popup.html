@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <h2>Hindi Blocker</h2>
+    
+    <div class="setting-row">
+      <span>Enable Blocking</span>
+      <label class="switch">
+        <input type="checkbox" id="enableToggle">
+        <span class="slider round"></span>
+      </label>
+    </div>
+
+    <div class="stats">
+      <span>Videos Blocked:</span>
+      <strong id="blockedCount">0</strong>
+    </div>
+
+    <button id="optionsBtn">Advanced Settings</button>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

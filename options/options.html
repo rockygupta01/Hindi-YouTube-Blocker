@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Hindi Blocker Options</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Hindi Blocker Settings</h1>
+    </header>
+    
+    <main>
+      <section class="card">
+        <h2>Language Filters</h2>
+        <p>Select which languages should be blocked automatically.</p>
+        <div class="checkbox-group">
+          <label>
+            <input type="checkbox" value="hindi" id="lang-hindi" checked disabled>
+            Hindi (Built-in)
+          </label>
+          <label class="coming-soon">
+            <input type="checkbox" value="tamil" disabled>
+            Tamil (Coming Soon)
+          </label>
+          <label class="coming-soon">
+            <input type="checkbox" value="bengali" disabled>
+            Bengali (Coming Soon)
+          </label>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Keyword Filters</h2>
+        <p>Add specific keywords to block videos containing them in the title.</p>
+        <div class="input-group">
+          <input type="text" id="newKeyword" placeholder="Enter keyword (e.g. Urdu, हिन्दी)">
+          <button id="addKeywordBtn">Add</button>
+        </div>
+        <ul id="keywordList" class="tag-list"></ul>
+      </section>
+
+      <section class="card coming-soon-card">
+        <h2>Channel Whitelist</h2>
+        <p>Coming in Version 1.1</p>
+      </section>
+    </main>
+  </div>
+  <script src="options.js"></script>
+</body>
+</html>

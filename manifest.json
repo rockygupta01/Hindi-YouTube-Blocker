@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "Hindi YouTube Blocker",
+  "version": "1.0.0",
+  "description": "Automatically hides YouTube videos containing Hindi script in their titles.",
+  "permissions": [
+    "storage"
+  ],
+  "action": {
+    "default_popup": "popup/popup.html"
+  },
+  "options_page": "options/options.html",
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.youtube.com/*"
+      ],
+      "js": [
+        "content/utils.js",
+        "content/storage.js",
+        "content/filter.js",
+        "content/observer.js",
+        "content/content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}
