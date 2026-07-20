@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
-  "name": "Hindi YouTube Blocker",
+  "name": "Universal Language Content Blocker",
   "version": "1.0.0",
-  "description": "Automatically hides YouTube videos containing Hindi script in their titles.",
+  "description": "Automatically hides content containing blocked languages (like Hindi) on supported platforms (YouTube, Instagram).",
   "permissions": [
     "storage"
   ],
@@ -10,16 +10,25 @@
     "default_popup": "popup/popup.html"
   },
   "options_page": "options/options.html",
+  "background": {
+    "service_worker": "background.js"
+  },
   "content_scripts": [
     {
       "matches": [
-        "*://*.youtube.com/*"
+        "*://*.youtube.com/*",
+        "*://*.instagram.com/*"
       ],
       "js": [
         "content/utils.js",
         "content/storage.js",
-        "content/filter.js",
+        "content/languageDetector.js",
+        "content/aiLanguageModel.js",
+        "content/audioInterceptor.js",
+        "content/filterEngine.js",
         "content/observer.js",
+        "platforms/youtube.js",
+        "platforms/instagram.js",
         "content/content.js"
       ],
       "run_at": "document_idle"

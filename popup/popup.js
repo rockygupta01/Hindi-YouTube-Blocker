@@ -1,30 +1,80 @@
-document.addEventListener('DOMContentLoaded', () => {
-  const toggle = document.getElementById('enableToggle');
-  const countEl = document.getElementById('blockedCount');
-  const optionsBtn = document.getElementById('optionsBtn');
+document.addEventListener('DOMContentLoaded', async () => {
+  // DOM Elements
+  const globalToggle = document.getElementById('global-toggle');
+  const siteYoutube = document.getElementById('site-youtube');
+  const siteInstagram = document.getElementById('site-instagram');
+  const statYoutube = document.getElementById('stat-youtube');
+  const statInstagram = document.getElementById('stat-instagram');
+
+  // Default settings
+  let settings = {
+    enabled: true,
+    sites: {
+      youtube: true,
+      instagram: true
+    },
+    statistics: {
+      youtube: 0,
+      instagram: 0
+    }
+  };
 
   // Load current settings
-  chrome.storage.local.get({
-    enabled: true,
-    blockedCount: 0
-  }, (items) => {
-    toggle.checked = items.enabled;
-    countEl.textContent = items.blockedCount;
+  try {
+    const data = await chrome.storage.local.get(settings);
+    settings = { ...settings, ...data };
+    
+    // Update UI
+    globalToggle.checked = settings.enabled;
+    siteYoutube.checked = settings.sites.youtube;
+    siteInstagram.checked = settings.sites.instagram;
+    
+    // Update stats
+    statYoutube.textContent = settings.statistics.youtube || 0;
+    statInstagram.textContent = settings.statistics.instagram || 0;
+    
+    // Disable sub-options if global is off
+    updateSubOptionsState();
+  } catch (error) {
+    console.error('Failed to load settings:', error);
+  }
+
+  // Event Listeners
+  globalToggle.addEventListener('change', async (e) => {
+    settings.enabled = e.target.checked;
+    await saveSettings();
+    updateSubOptionsState();
   });
 
-  // Listen for changes
-  toggle.addEventListener('change', (e) => {
-    chrome.storage.local.set({ enabled: e.target.checked });
+  siteYoutube.addEventListener('change', async (e) => {
+    settings.sites.youtube = e.target.checked;
+    await saveSettings();
   });
 
-  optionsBtn.addEventListener('click', () => {
-    chrome.runtime.openOptionsPage();
+  siteInstagram.addEventListener('change', async (e) => {
+    settings.sites.instagram = e.target.checked;
+    await saveSettings();
   });
 
-  // Update count dynamically if popup is open while browsing
-  chrome.storage.onChanged.addListener((changes, namespace) => {
-    if (namespace === 'local' && changes.blockedCount) {
-      countEl.textContent = changes.blockedCount.newValue;
+  // Helper functions
+  async function saveSettings() {
+    try {
+      await chrome.storage.local.set({
+        enabled: settings.enabled,
+        sites: settings.sites
+      });
+    } catch (error) {
+      console.error('Failed to save settings:', error);
     }
-  });
+  }
+
+  function updateSubOptionsState() {
+    const disabled = !globalToggle.checked;
+    siteYoutube.disabled = disabled;
+    siteInstagram.disabled = disabled;
+    
+    // Add opacity to show they are disabled
+    siteYoutube.parentElement.style.opacity = disabled ? '0.5' : '1';
+    siteInstagram.parentElement.style.opacity = disabled ? '0.5' : '1';
+  }
 });

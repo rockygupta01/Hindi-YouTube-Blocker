@@ -1,28 +1,58 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Universal Language Blocker</title>
   <link rel="stylesheet" href="popup.css">
 </head>
 <body>
-  <div class="container">
-    <h2>Hindi Blocker</h2>
-    
-    <div class="setting-row">
-      <span>Enable Blocking</span>
-      <label class="switch">
-        <input type="checkbox" id="enableToggle">
+  <div class="header">
+    <div class="logo-circle">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M12 21v-9"/><path d="M9 12H3"/></svg>
+    </div>
+    <h1>Language Blocker</h1>
+  </div>
+
+  <div class="global-toggle">
+    <span>Blocker Active</span>
+    <label class="switch">
+      <input type="checkbox" id="global-toggle">
+      <span class="slider round"></span>
+    </label>
+  </div>
+
+  <div class="stats-container">
+    <div class="stat-card">
+      <div class="stat-title">YouTube</div>
+      <div class="stat-value" id="stat-youtube">0</div>
+      <div class="stat-subtitle">Blocked</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-title">Instagram</div>
+      <div class="stat-value" id="stat-instagram">0</div>
+      <div class="stat-subtitle">Blocked</div>
+    </div>
+  </div>
+
+  <div class="settings-section">
+    <h3>Active Sites</h3>
+    <div class="site-toggle">
+      <span>YouTube</span>
+      <label class="switch small">
+        <input type="checkbox" id="site-youtube">
         <span class="slider round"></span>
       </label>
     </div>
-
-    <div class="stats">
-      <span>Videos Blocked:</span>
-      <strong id="blockedCount">0</strong>
+    <div class="site-toggle">
+      <span>Instagram</span>
+      <label class="switch small">
+        <input type="checkbox" id="site-instagram">
+        <span class="slider round"></span>
+      </label>
     </div>
-
-    <button id="optionsBtn">Advanced Settings</button>
   </div>
+
   <script src="popup.js"></script>
 </body>
 </html>

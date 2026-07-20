@@ -3,24 +3,38 @@ window.HindiBlocker = window.HindiBlocker || {};
 window.HindiBlocker.storage = {
   settings: {
     enabled: true,
+    sites: {
+      youtube: true,
+      instagram: true
+    },
     blockedLanguages: ['hindi'],
     blockedKeywords: [],
     whitelistedChannels: [],
-    blockedCount: 0
+    whitelistedInstagramUsers: [],
+    statistics: {
+      youtube: 0,
+      instagram: 0
+    }
   },
 
   async init() {
-    return new Promise((resolve) => {
-      chrome.storage.local.get(this.settings, (items) => {
-        this.settings = items;
-        resolve();
-      });
-    });
+    try {
+      const items = await chrome.storage.local.get(this.settings);
+      // Deep merge to ensure nested objects aren't overwritten completely if missing
+      this.settings = { ...this.settings, ...items };
+      if (items.sites) this.settings.sites = { ...this.settings.sites, ...items.sites };
+      if (items.statistics) this.settings.statistics = { ...this.settings.statistics, ...items.statistics };
+    } catch (error) {
+      console.error('[HindiBlocker] Error loading settings:', error);
+    }
   },
 
-  incrementBlockedCount() {
-    this.settings.blockedCount++;
-    chrome.storage.local.set({ blockedCount: this.settings.blockedCount });
+  incrementBlockedCount(platform) {
+    if (!this.settings.statistics[platform]) {
+      this.settings.statistics[platform] = 0;
+    }
+    this.settings.statistics[platform]++;
+    chrome.storage.local.set({ statistics: this.settings.statistics });
   },
 
   listenForChanges(callback) {
@@ -30,7 +44,7 @@ window.HindiBlocker.storage = {
         
         for (let [key, { newValue }] of Object.entries(changes)) {
           this.settings[key] = newValue;
-          if (key === 'enabled' || key === 'blockedLanguages' || key === 'blockedKeywords') {
+          if (key === 'enabled' || key === 'blockedLanguages' || key === 'blockedKeywords' || key === 'sites') {
             needsRefilter = true;
           }
         }
